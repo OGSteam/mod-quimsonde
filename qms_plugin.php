@@ -24,7 +24,12 @@ include(FOLDER_LANG."/lang_french.php");
 // Renvoi le vrai #id du joueur qui s'est fait espionné (dans le cas d'un sitting, c'est pas forcement le même qui est connecté)
 function get_real_sender_id($position){
 	global $db;
-	$query_limit = "SELECT  `user_id`  FROM `".TABLE_USER_BUILDING."` WHERE `coordinates` = '".$position."'";
+	if (is_array($position)) $position = implode(':', $position);
+	$query_limit = "SELECT user.`id` FROM ".TABLE_USER_BUILDING." object"
+		." INNER JOIN ".TABLE_GAME_POSITION." position ON position.`id` = object.`position_id`"
+		." INNER JOIN ".TABLE_USER." user ON user.`player_id` = object.`player_id` AND object.`player_id` > 0"
+		." WHERE CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`) = '"
+		.$db->sql_escape_string($position)."'";
 	$result=$db->sql_query($query_limit);
 	list($user_id)=$db->sql_fetch_row($result);
 	return $user_id;
