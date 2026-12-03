@@ -14,9 +14,10 @@ if (!defined('IN_SPYOGAME')) die("Hacking attempt");
 function get_real_sender_id($position)
 {
     global $db;
+    if (is_array($position)) $position = implode(':', $position);
     $query_limit = "SELECT user.`id` FROM " . TABLE_USER_BUILDING . " object"
         . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
-        . " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`"
+        . " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id` AND object.`player_id` > 0"
         . " WHERE CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`) = '"
         . $db->sql_escape_string($position) . "'";
     $result = $db->sql_query($query_limit);
@@ -65,12 +66,14 @@ function get_user_using()
 function get_user_data_from_coord($key, $value)
 {                                        // Renvoi le nom de la planete d'un membre
     global $db;
+    if (is_array($value)) $value = implode(':', $value);
     $selectedColumn = $key === 'user_id' ? 'user.`id`' : 'object.`name`';
+    $objectTypeFilter = $key === 'planet_name' ? " AND object.`type` = 'planet'" : '';
     $query_limit = "SELECT " . $selectedColumn . " FROM " . TABLE_USER_BUILDING . " object"
         . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
-        . " LEFT JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`"
+        . " LEFT JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id` AND object.`player_id` > 0"
         . " WHERE CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`) = '"
-        . $db->sql_escape_string($value) . "'";
+        . $db->sql_escape_string($value) . "'" . $objectTypeFilter;
     $result = $db->sql_query($query_limit);
     list($planet_name) = $db->sql_fetch_row($result);
     return $planet_name;
