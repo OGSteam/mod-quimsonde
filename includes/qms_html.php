@@ -136,8 +136,8 @@ function get_tooltip($gtarget, $gtype, $from_popup = 0, $id = 0, $member = 0)
             $military_lost_points = isset($ranking["military_l"]) ?  formate_number($ranking["military_l"]["points"]) : "&nbsp;";
             $military_destroyed_rank = isset($ranking["military_d"]) ?  formate_number($ranking["military_d"]["rank"]) : "&nbsp;";
             $military_destroyed_points = isset($ranking["military_d"]) ?  formate_number($ranking["military_d"]["points"]) : "&nbsp;";
-            $honnor_rank = isset($ranking["honnor"]) ?  formate_number($ranking["honnor"]["rank"]) : "&nbsp;";
-            $honnor_points = isset($ranking["honnor"]) ?  formate_number($ranking["honnor"]["points"]) : "&nbsp;";
+            $honor_rank = isset($ranking["honor"]) ?  formate_number($ranking["honor"]["rank"]) : "&nbsp;";
+            $honor_points = isset($ranking["honor"]) ?  formate_number($ranking["honor"]["points"]) : "&nbsp;";
             $tooltip .= "<tr><td class=\"c\" colspan=\"3\" align=\"center\">" . sprintf($lang['qms_classement_of'], $datadate) . "</td></tr>";
             $tooltip .= "<tr><td class=\"c\" width=\"75\">" . $lang['qms_classement_general'] . "</td><th width=\"30\">";
             $tooltip .= $general_rank . "</th><th>" . $general_points . "</th></tr>";
@@ -147,7 +147,7 @@ function get_tooltip($gtarget, $gtype, $from_popup = 0, $id = 0, $member = 0)
             $tooltip .= "<tr><td class=\"c\">" . $lang['qms_classement_militaire_construit'] . "</td><th>" . $military_builded_rank . "</th><th>" . $military_builded_points . "</th></tr>";
             $tooltip .= "<tr><td class=\"c\">" . $lang['qms_classement_militaire_perdu'] . "</td><th>" . $military_lost_rank . "</th><th>" . $military_lost_points . "</th></tr>";
             $tooltip .= "<tr><td class=\"c\">" . $lang['qms_classement_militaire_detruit'] . "</td><th>" . $military_destroyed_rank . "</th><th>" . $military_destroyed_points . "</th></tr>";
-            $tooltip .= "<tr><td class=\"c\">" . $lang['qms_classement_honneur'] . "</td><th>" . $honnor_rank . "</th><th>" . $honnor_points . "</th></tr>";
+            $tooltip .= "<tr><td class=\"c\">" . $lang['qms_classement_honneur'] . "</td><th>" . $honor_rank . "</th><th>" . $honor_points . "</th></tr>";
             if ($type == 'Alliance') {
                 $tooltip .= "<tr><td class=\"c\" colspan=\"3\" align=\"center\">";
                 $tooltip .= sprintf($lang['qms_classement_membres'], formate_number($ranking["number_member"])) . "</td></tr>";
